@@ -270,11 +270,10 @@ pub trait ConsumeMessageServiceTrait {
     /// * `await_terminate_millis` - The number of milliseconds to wait for termination.
     async fn shutdown(&self, await_terminate_millis: u64);
 
-    /// Updates the core pool size of the service.
+    /// Requests a new core pool size.
     ///
-    /// # Arguments
-    ///
-    /// * `core_pool_size` - The new core pool size.
+    /// The default implementation is a no-op. A consume service can override
+    /// this method to apply a new concurrency limit.
     fn update_core_pool_size(&self, _core_pool_size: usize) {}
 
     /// Gets the current core pool size of the service.
